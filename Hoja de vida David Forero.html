@@ -1,216 +1,213 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Hoja de Vida - Desarrollador Full Stack | SOLID · Clean Code</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de Vida - David Forero Criollo | Desarrollador Full Stack</title>
+<meta name="author" content="David Forero Criollo">
 <style>
+  :root {
+    --navy: #1e3a5f;
+    --accent: #2f6f9f;
+    --text: #1f2933;
+    --muted: #52616b;
+    --line: #c9d6e2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
   body {
-    font-family: 'Calibri', Arial, sans-serif;
-    margin: 2cm auto;
-    padding: 0 1cm;
-    max-width: 900px;
-    line-height: 1.4;
-    color: #1e2a3e;
+    font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 10.4pt;
+    line-height: 1.38;
+    color: var(--text);
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px 36px;
+    background: #fff;
   }
+  a { color: inherit; text-decoration: none; }
+
+  /* Encabezado */
+  header { text-align: center; padding-bottom: 10px; border-bottom: 2.5px solid var(--navy); }
   h1 {
-    font-size: 24pt;
-    color: #1e3a5f;
-    text-align: center;
-    margin-bottom: 5px;
+    font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 23pt;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    margin: 0 0 2px;
   }
-  .contacto {
-    text-align: center;
-    font-size: 11pt;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #1e3a5f;
-    padding-bottom: 15px;
+  .titulo {
+    font-size: 12pt;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 6px;
   }
+  .contacto { font-size: 10pt; color: var(--text); margin: 0; }
+  .contacto .sep { color: var(--accent); padding: 0 5px; }
+  .contacto a { color: var(--navy); }
+
+  /* Secciones */
+  section { margin-top: 13px; }
+  @media print { section { margin-top: 9px; } .item { margin-bottom: 6px; } header { padding-bottom: 7px; } li { margin-bottom: 1px; } .skills th, .skills td { padding: 1px 0; } }
   h2 {
-    font-size: 16pt;
-    color: #1e3a5f;
-    border-bottom: 1px solid #1e3a5f;
-    margin-top: 20px;
-    margin-bottom: 10px;
+    font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 11.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--navy);
+    margin: 0 0 6px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--line);
   }
-  .empresa {
-    font-weight: bold;
-    font-size: 13pt;
-  }
-  .fecha {
-    float: right;
-    font-weight: normal;
-    color: #5a6e7a;
-  }
-  .cargo {
-    font-style: italic;
-    margin-bottom: 8px;
-  }
-  ul {
-    margin-top: 5px;
-    margin-bottom: 15px;
-    padding-left: 20px;
-  }
-  li {
-    margin-bottom: 5px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 10px 0;
-  }
-  td, th {
-    border: 1px solid #ccc;
-    padding: 8px;
-    vertical-align: top;
-  }
-  th {
-    background-color: #eef2f5;
-  }
-  .clearfix::after {
-    content: "";
-    clear: both;
-    display: table;
-  }
-  @page {
-    size: A4;
-    margin: 1.4cm 1.5cm;
-  }
+  p { margin: 0 0 6px; }
+
+  /* Competencias */
+  .skills { width: 100%; border-collapse: collapse; }
+  .skills th, .skills td { text-align: left; vertical-align: top; padding: 2px 0; font-weight: normal; }
+  .skills th { width: 30%; font-weight: 600; color: var(--navy); padding-right: 10px; }
+  .skills .nota { color: var(--muted); font-style: italic; }
+
+  /* Experiencia y educación */
+  .item { margin-bottom: 9px; }
+  .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .org { font-weight: 700; font-size: 11pt; color: var(--navy); }
+  .fecha { white-space: nowrap; color: var(--muted); font-size: 10pt; }
+  .cargo { font-style: italic; font-weight: 600; margin: 0; }
+  ul { margin: 2px 0 0; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  li::marker { color: var(--accent); }
+  .edu .item { margin-bottom: 5px; }
+  .edu .detalle { margin: 0; }
+  .sub { font-weight: 700; color: var(--navy); margin: 6px 0 1px; }
+  .cursos { margin: 0; }
+
+  @page { size: A4; margin: 1.1cm 1.4cm; }
   @media print {
-    body {
-      margin: 0;
-      padding: 0;
-      max-width: none;
-    }
-    h2, .clearfix, .cargo {
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-    ul, p, table, tr {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
+    .nueva-pagina { break-before: page; page-break-before: always; }
+    body { max-width: none; padding: 0; font-size: 10pt; line-height: 1.3; }
+    h2, .fila, .cargo, .sub { break-after: avoid; page-break-after: avoid; }
+    .item, ul, p, tr { break-inside: avoid; page-break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 
-<h1>DAVID FORERO CRIOLLO</h1>
-<div class="contacto">
-  C.C. 1143940722<br>
-  📞 311 306 7035 | ✉️ davidforero717@email.com | 📍 Cali, Colombia<br>
-  <span style="color:#1e3a5f;">www.linkedin.com/in/david-forero-c</span>
-</div>
+<header>
+  <h1>DAVID FORERO CRIOLLO</h1>
+  <p class="titulo">Desarrollador Full Stack | Java · Spring Boot · Angular</p>
+  <p class="contacto">
+    311 306 7035<span class="sep">|</span><a href="mailto:davidforero717@gmail.com">davidforero717@gmail.com</a><span class="sep">|</span>Cali, Colombia<br>
+    LinkedIn: <a href="https://www.linkedin.com/in/david-forero-c">www.linkedin.com/in/david-forero-c</a><span class="sep">|</span>GitHub: <a href="https://github.com/davidfores1">https://github.com/davidfores1</a>
+  </p>
+</header>
 
-<h2>PERFIL PROFESIONAL</h2>
-<p>
-  Desarrollador Full Stack con más de 5 años de experiencia en el análisis, diseño, desarrollo e implementación de soluciones de software empresariales. 
-  Especializado en <strong>Java, Spring Boot, Angular e Ionic</strong>, con sólidos conocimientos en bases de datos <strong>Oracle, PostgreSQL y MySQL</strong>.
-  <br><br>
-  Aplico activamente los <strong>principios SOLID</strong> y buenas prácticas de <strong>código limpio (Clean Code)</strong> para garantizar software mantenible, escalable y de alta calidad. 
-  Capacidad para trabajar en equipos multidisciplinarios bajo metodologías ágiles, aportando soluciones eficientes y orientadas al negocio.
-</p>
+<main>
+  <section>
+    <h2>Perfil profesional</h2>
+    <p>
+      Desarrollador Full Stack con más de 5 años de experiencia en el análisis, diseño, desarrollo e implementación de software empresarial.
+      Me especializo en <strong>Java, Spring Boot, Angular e Ionic</strong>, con manejo de bases de datos <strong>Oracle, PostgreSQL y MySQL</strong>,
+      diseño y consumo de <strong>APIs REST</strong> y experiencia en <strong>sistemas transaccionales</strong> y pagos digitales (billetera digital y pasarelas de pago).
+    </p>
+    <p>
+      Aplico principios <strong>SOLID</strong> y prácticas de <strong>Clean Code</strong> para construir software mantenible, escalable y de alta calidad, y trabajo de forma colaborativa en equipos multidisciplinarios bajo <strong>metodologías ágiles</strong>, con orientación al negocio.
+      Estoy abierto a oportunidades de <strong>trabajo remoto</strong> con empresas en Colombia y en el exterior.
+    </p>
+  </section>
 
-<h2>COMPETENCIAS TÉCNICAS</h2>
-<table>
-  <tr><th></th><th>Tecnologías / Prácticas</th></tr>
-  <tr><td><strong>Backend</strong></td><td> Java, Spring Boot, PHP, Laravel</td></tr>
-  <tr><td><strong>Frontend</strong></td><td> Angular, Ionic, JavaScript, HTML5, CSS3, Bootstrap</td></tr>
-  <tr><td><strong>Bases de Datos</strong></td><td> PostgreSQL, Oracle PL/SQL, MySQL</td></tr>
-  <tr><td><strong>Integración</strong></td><td> APIs REST, Web Services</td></tr>
-  <tr><td><strong>DevOps</strong></td><td> Git, despliegues, control de versiones</td></tr>
-  <tr><td><strong>Calidad de Software</strong></td><td> Pruebas funcionales, validación de requerimientos</td></tr>
-  <tr><td><strong>Buenas Prácticas</strong></td><td>✔️ Principios SOLID ✔️ Clean Code ✔️ Refactorización</td></tr>
-  <tr><td><strong>Automatización</strong></td><td>VBA (Macros de Excel).</td></tr>
-</table>
+  <section>
+    <h2>Competencias técnicas</h2>
+    <table class="skills">
+      <tbody>
+        <tr><th>Backend</th><td>Java, Spring Boot, PHP, Laravel</td></tr>
+        <tr><th>Frontend</th><td>Angular, Ionic, JavaScript, HTML5, CSS3, Bootstrap</td></tr>
+        <tr><th>Bases de datos</th><td>PostgreSQL, PL/pgSQL, Oracle PL/SQL, MySQL</td></tr>
+        <tr><th>Integración</th><td>APIs REST, Web Services</td></tr>
+        <tr><th>Sistemas transaccionales</th><td>Ventas mediante billetera digital, integración con pasarelas de pago</td></tr>
+        <tr><th>DevOps y control de versiones</th><td>Git, despliegues, soporte en ambientes productivos</td></tr>
+        <tr><th>Calidad de software</th><td>Pruebas funcionales, validación de requerimientos</td></tr>
+        <tr><th>Buenas prácticas</th><td>Principios SOLID, Clean Code, refactorización, metodologías ágiles</td></tr>
+        <tr><th>Automatización</th><td>VBA (macros de Excel)</td></tr>
+        <tr><th>Conocimientos <span class="nota">(formación)</span></th><td>Microservicios, Docker, Kubernetes, CI/CD (Jenkins, GitFlow), OAuth2</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-<h2>EXPERIENCIA PROFESIONAL</h2>
+  <section>
+    <h2>Experiencia profesional</h2>
 
-<!-- CODESA -->
-<div class="clearfix"><span class="empresa">CODESA</span><span class="fecha">Enero 2022 – Actualidad</span></div>
-<div class="cargo">Desarrollador Full Stack</div>
-<ul>
-  <li>Desarrollo y mantenimiento de aplicaciones web y móviles con Angular, Ionic y Spring Boot aplicando <strong>principios SOLID y Clean Code</strong>.</li>
-  <li>Diseño y consumo de APIs REST para integración entre sistemas.</li>
-  <li>Optimización de consultas y procedimientos en PostgreSQL y Oracle.</li>
-  <li>Participación en despliegues y soporte en ambientes productivos.</li>
+    <div class="item">
+      <div class="fila"><span class="org">CODESA</span><span class="fecha">Enero 2022 – Actualidad</span></div>
+      <p class="cargo">Desarrollador Full Stack</p>
+      <ul>
+        <li>Desarrollo el backend (Spring Boot) y la parte web (Angular) de la aplicación y la plataforma móvil de SuperGiros Móvil.</li>
+        <li>Desarrollo productos transaccionales que procesan ventas mediante billetera digital o pasarelas de pago.</li>
+        <li>Asumí funciones de líder técnico del equipo durante aproximadamente 3 meses.</li>
+        <li>Desarrollo bloques anónimos en PL/pgSQL para configurar puntos de venta en toda Colombia.</li>
+        <li>Diseño y consumo APIs REST para la integración entre sistemas.</li>
+        <li>Participo en despliegues y brindo soporte en ambientes productivos.</li>
 </ul>
+    </div>
 
-<!-- FUNDACIÓN CENTRO DE PRIMATES -->
-<div class="clearfix"><span class="empresa">FUNDACIÓN CENTRO DE PRIMATES</span><span class="fecha">Marzo 2021 – Abril 2021</span></div>
-<div class="cargo">Asistente de Sistemas de Información</div>
-<ul>
-  <li>Desarrollo de aplicación web para consulta de resultados de Tamizaje Neonatal.</li>
-  <li>Implementación con Laravel, JavaScript y MySQL bajo estándares de <strong>código limpio</strong>.</li>
-  <li>Soporte técnico a usuarios finales.</li>
-</ul>
+    <div class="item">
+      <div class="fila"><span class="org">Fundación Centro de Primates</span><span class="fecha">Marzo 2021 – Abril 2021</span></div>
+      <p class="cargo">Asistente de Sistemas de Información</p>
+      <ul>
+        <li>Participé en el desarrollo de una aplicación web para la consulta de resultados de Tamizaje Neonatal.</li>
+        <li>Desarrollé funcionalidades con Laravel, JavaScript y MySQL, siguiendo estándares de código limpio.</li>
+        <li>Brindé soporte técnico a los usuarios finales.</li>
+      </ul>
+    </div>
 
-<!-- CENTRONET S.A.S. -->
-<div class="clearfix"><span class="empresa">CENTRONET S.A.S.</span><span class="fecha">Septiembre 2019 – Febrero 2021</span></div>
-<div class="cargo">Analista de Sistemas</div>
-<ul>
-  <li>Automatización de procesos con VBA (Macros de Excel).</li>
-  <li>Pruebas funcionales y validación de requerimientos.</li>
-  <li>Elaboración de diagramas de arquitectura para proyectos tecnológicos.</li>
-</ul>
+    <div class="item">
+      <div class="fila"><span class="org">CENTRONET S.A.S.</span><span class="fecha">Septiembre 2019 – Febrero 2021</span></div>
+      <p class="cargo">Analista de Sistemas</p>
+      <ul>
+        <li>Automaticé procesos mediante VBA (macros de Excel).</li>
+        <li>Ejecuté pruebas funcionales y validé requerimientos.</li>
+        <li>Elaboré diagramas de arquitectura para proyectos tecnológicos.</li>
+      </ul>
+    </div>
 
-<!-- ITERIA S.A.S. -->
-<div class="clearfix"><span class="empresa">ITERIA S.A.S.</span><span class="fecha">Diciembre 2018 – Julio 2019</span></div>
-<div class="cargo">Consultor Junior</div>
-<ul>
-  <li>Desarrollo de componentes en Angular.</li>
-  <li>Pruebas funcionales y seguimiento de incidencias.</li>
-  <li>Apoyo en análisis y desarrollo de software.</li>
-</ul>
+    <div class="item">
+      <div class="fila"><span class="org">ITERIA S.A.S.</span><span class="fecha">Junio 2018 – Julio 2019</span></div>
+      <p class="cargo">Aprendiz / Consultor Junior</p>
+      <ul>
+        <li>Desarrollé componentes en Angular.</li>
+        <li>Ejecuté pruebas funcionales y di seguimiento a incidencias.</li>
+        <li>Apoyé el análisis y el desarrollo de software.</li>
+      </ul>
+    </div>
+  </section>
 
-<!-- ITERIA S.A.S. -->
-<div class="clearfix"><span class="empresa">ITERIA S.A.S.</span><span class="fecha">Junio 2018 – Diciembre 2018</span></div>
-<div class="cargo">Aprendiz</div>
-<ul>
-  <li>Desarrollo de componentes en Angular.</li>
-  <li>Pruebas funcionales y seguimiento de incidencias.</li>
-  <li>Apoyo en análisis y desarrollo de software.</li>
-</ul>
+  <section class="edu">
+    <h2>Educación</h2>
+    <div class="item">
+      <div class="fila"><span class="org">Ingeniería de Software — En curso</span></div>
+      <p class="detalle">Corporación Universitaria Iberoamericana</p>
+    </div>
+    <div class="item">
+      <div class="fila"><span class="org">Tecnólogo en Análisis y Desarrollo de Sistemas de Información (ADSI)</span><span class="fecha">2016 – 2018</span></div>
+      <p class="detalle">Servicio Nacional de Aprendizaje (SENA)</p>
+    </div>
 
-<!-- FANALCA S.A.S. (NUEVO) -->
-<div class="clearfix"><span class="empresa">Fanalca S.A.S.</span><span class="fecha">Diciembre 2017 – Julio 2018</span></div>
-<div class="cargo">Auxiliar de Almacén</div>
-<ul>
-  <li>Realización de inventarios y despachos.</li>
-  <li>Manejo de sistema UNOE y Excel para control de mercancía.</li>
-</ul>
+    <p class="sub">Certificaciones y cursos</p>
+    <ul class="cursos">
+      <li>Remote Work Professional Certification (RWPC)</li>
+      <li>Udemy: Microservicios y APIs REST con Spring Boot, OAuth2 y Docker</li>
+      <li>Udemy: DevOps Integral — Docker, Kubernetes, Jenkins, GitFlow y CI/CD</li>
+      <li>Udemy: Angular &amp; Spring Boot: Creando Webapp Full Stack</li>
+      <li>SENA: Calidad en el Desarrollo de Software; Bases de Datos: generalidades y sistemas de gestión; Uso de Excel y Access para el desarrollo de aplicaciones administrativas empresariales</li>
+    </ul>
+  </section>
 
-<!-- LOGYTECH MOBILE (NUEVO) -->
-<div class="clearfix"><span class="empresa">Logytech Mobile</span><span class="fecha">Julio 2015 – Mayo 2016</span></div>
-<div class="cargo">Auxiliar CAD</div>
-<ul>
-  <li>Realización de inventarios y despachos.</li>
-  <li>Manejo de sistema SAP y Excel para gestión de procesos logísticos.</li>
-</ul>
-
-<h2>EDUCACIÓN</h2>
-<p><strong>Ingeniería de Software — Actualmente estudiando</strong><br>Corporación Universitaria Iberoamericana (IBERO)</p>
-
-<p><strong>Tecnólogo</strong><br>Análisis y Desarrollo de Sistemas de Información (ADSI) – SENA – 2016 – 2018</p>
-
-<p><strong>Certificación</strong><br>Remote Work Professional Certification (RWPC)</p>
-
-<p><strong>Cursos Udemy</strong></p>
-<ul>
-  <li>Microservicios y APIs REST con Spring Boot, OAuth2 y Docker</li>
-  <li>DevOps Integral Docker, Kubernetes, Jenkins, GitFlow CI CD</li>
-  <li>Angular & Spring Boot: Creando Webapp Full Stack</li>
-</ul>
-
-<p><strong>Cursos SENA</strong></p>
-<ul>
-  <li>Calidad en el Desarrollo de Software</li>
-  <li>Base de Datos Generalidades y Sistema de Gestión</li>
-  <li>Uso de Excel y Access para el Desarrollo de Aplicaciones Administrativas Empresariales
-</li>
-</ul>
-
-<h2>Proyectos y Portafolio</h2>
-<p><strong>GitHub</strong><br> https://github.com/davidfores1</p>
+  <section>
+    <h2>Idiomas</h2>
+    <p>Español: nativo.<span class="sep"> &nbsp;|&nbsp; </span>Inglés: A2 (en formación).</p>
+  </section>
+</main>
 
 </body>
 </html>
